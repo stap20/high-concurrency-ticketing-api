@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Event {
+  id Int @id @default(autoincrement())
+  name String
+  capacity Int
+  version  Int @default(0)
+  
+  tickets Ticket[]
+
+  @@map("events")
+}
+
+model Ticket {
+  id Int @id @default(autoincrement())
+  eventId Int
+  userId Int
+
+  event Event @relation(fields: [eventId], references: [id])
+
+  @@unique([userId, eventId])
+  @@map("tickets")
+}
